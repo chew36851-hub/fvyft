@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancient Egypt | The Civilization of The Nile</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<style type="text/tailwindcss">
+@layer utilities {
+    .gold { color: #b89657; }
+    .bg-cream { background: #f9f6f0; }
+    .soft-shadow { box-shadow: 0 4px 20px rgba(184,150,87,0.07); }
+    .fade-up { animation: fadeUp 0.7s ease-out forwards; }
+    .fade-in { animation: fadeIn 1s ease forwards; }
+    .pulse-light { animation: pulseGold 2.4s infinite ease-in-out; }
+    .hover-lift { transition: all 0.3s ease; }
+    .hover-lift:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(184,150,87,0.16); }
+    .symbol-scale { transition: transform 0.25s ease; }
+    .symbol-scale:hover { transform: scale(1.15); }
+    .map-terrain {
+        background: linear-gradient(135deg, #e9dfce 0%, #e2d6c0 100%);
+        background-image: radial-gradient(#d9ccb8 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+    .nile-river {
+        background: linear-gradient(90deg, #73a8c2, #8cbdd6, #73a8c2);
+        animation: riverFlow 8s linear infinite;
+        background-size: 200% 100%;
+    }
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes pulseGold {
+    0%,100% { box-shadow: 0 0 6px 2px rgba(184,150,87,0.32); }
+    50% { box-shadow: 0 0 16px 7px rgba(184,150,87,0.62); }
+}
+@keyframes numberRoll {
+    0% { opacity: 0.2; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
+}
+@keyframes riverFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+</style>
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                gold: "#b89657",
+                dark-blue: "#182337",
+                cream: "#f9f6f0"
+            },
+            fontFamily: {
+                serif: ["Georgia", "Times New Roman", "serif"],
+                sans: ["Inter", "system-ui", "sans-serif"]
+            }
+        }
+    }
+}
+</script>
+</head>
+<body class="bg-cream font-sans text-dark-blue overflow-x-hidden">
+
+<!-- 左侧固定侧边导航栏 -->
+<aside class="fixed left-0 top-0 h-screen w-[64px] flex flex-col justify-between items-center py-7 z-20 fade-in">
+    <div class="text-gold text-3xl">𓂀</div>
+    <nav class="flex flex-col gap-8 text-gray-400 text-lg">
+        <div class="hover:text-gold transition-colors cursor-pointer"><i class="fa fa-th"></i></div>
+        <div class="hover:text-gold transition-colors cursor-pointer"><i class="fa fa-columns"></i></div>
+        <div class="hover:text-gold transition-colors cursor-pointer"><i class="fa fa-pyramid"></i></div>
+        <div class="hover:text-gold transition-colors cursor-pointer"><i class="fa fa-book"></i></div>
+        <div class="hover:text-gold transition-colors cursor-pointer"><i class="fa fa-user-o"></i></div>
+    </nav>
+    <div class="hover:text-gold transition-colors cursor-pointer"><i class="fa fa-cog"></i></div>
+</aside>
+
+<!-- 主页面容器 -->
+<main class="pl-[64px] p-8 grid grid-cols-12 gap-5">
+    <!-- 左侧区域：标题+数据卡片+时间轴 -->
+    <div class="col-span-3 flex flex-col gap-6 fade-up" style="animation-delay:0.1s">
+        <!-- 标题介绍 -->
+        <div>
+            <h1 class="text-[42px] font-serif font-bold tracking-tight text-dark-blue">ANCIENT EGYPT</h1>
+            <p class="gold tracking-widest text-sm mt-1 mb-3">THE CIVILIZATION OF THE NILE</p>
+            <p class="text-gray-500 text-sm max-w-[270px] leading-relaxed">
+                Explore the legacy of Ancient Egypt through key numbers, iconic sites, and timeless achievements.
+            </p>
+            <div class="w-10 h-[1px] bg-gold/40 mt-4"></div>
+        </div>
+
+        <!-- 四大数据卡片 -->
+        <div class="bg-white rounded-xl p-6 soft-shadow grid grid-cols-2 gap-5">
+            <div class="fade-up" style="animation-delay:0.2s">
+                <div class="gold text-xl mb-2"><i class="fa fa-clock-o"></i></div>
+                <div class="text-[32px] font-bold num-animate">3,000+</div>
+                <p class="text-gray-500 text-xs mt-1">Years of History</p>
+            </div>
+            <div class="fade-up" style="animation-delay:0.3s">
+                <div class="gold text-xl mb-2"><i class="fa fa-crown"></i></div>
+                <div class="text-[32px] font-bold num-animate">31</div>
+                <p class="text-gray-500 text-xs mt-1">Dynasties</p>
+            </div>
+            <div class="fade-up" style="animation-delay:0.4s">
+                <div class="gold text-xl mb-2"><i class="fa fa-user-secret"></i></div>
+                <div class="text-[32px] font-bold num-animate">170+</div>
+                <p class="text-gray-500 text-xs mt-1">Pharaohs</p>
+            </div>
+            <div class="fade-up" style="animation-delay:0.5s">
+                <div class="gold text-xl mb-2"><i class="fa fa-building"></i></div>
+                <div class="text-[32px] font-bold num-animate">100+</div>
+                <p class="text-gray-500 text-xs mt-1">Major Monuments</p>
+            </div>
+        </div>
+
+        <!-- 王朝时间轴 -->
+        <div class="bg-white rounded-xl p-6 soft-shadow fade-up" style="animation-delay:0.6s">
+            <h3 class="text-sm font-semibold mb-6 tracking-wide">DYNASTIC TIMELINE</h3>
+            <div class="relative flex justify-between items-center">
+                <div class="absolute w-full h-[1.5px] bg-gold/30 z-0"></div>
+                <!-- Early Dynastic -->
+                <div class="time-node flex flex-col items-center z-10 cursor-pointer group">
+                    <div class="w-11 h-11 rounded-full border border-gold bg-white flex items-center justify-center gold text-lg mb-3 group-hover:bg-gold group-hover:text-white transition-all">
+                        𓆸
+                    </div>
+                    <span class="text-xs font-medium">Early Dynastic</span>
+                    <span class="text-[10px] text-gray-400">c. 3100 – 2686 BCE</span>
+                </div>
+                <!-- Old Kingdom -->
+                <div class="time-node flex flex-col items-center z-10 cursor-pointer group">
+                    <div class="w-11 h-11 rounded-full border border-gold bg-white flex items-center justify-center gold text-lg mb-3 group-hover:bg-gold group-hover:text-white transition-all">
+                        △
+                    </div>
+                    <span class="text-xs font-medium">Old Kingdom</span>
+                    <span class="text-[10px] text-gray-400">c. 2686 – 2181 BCE</span>
+                </div>
+                <!-- Middle Kingdom -->
+                <div class="time-node flex flex-col items-center z-10 cursor-pointer group">
+                    <div class="w-11 h-11 rounded-full border border-gold bg-white flex items-center justify-center gold text-lg mb-3 group-hover:bg-gold group-hover:text-white transition-all">
+                        𓀁
+                    </div>
+                    <span class="text-xs font-medium">Middle Kingdom</span>
+                    <span class="text-[10px] text-gray-400">c. 2055 – 1650 BCE</span>
+                </div>
+                <!-- New Kingdom -->
+                <div class="time-node flex flex-col items-center z-10 cursor-pointer group">
+                    <div class="w-11 h-11 rounded-full border border-gold bg-white flex items-center justify-center gold text-lg mb-3 group-hover:bg-gold group-hover:text-white transition-all">
+                        🏛
+                    </div>
+                    <span class="text-xs font-medium">New Kingdom</span>
+                    <span class="text-[10px] text-gray-400">c. 1550 – 1070 BCE</span>
+                </div>
+                <!-- Late Period -->
+                <div class="time-node flex flex-col items-center z-10 cursor-pointer group">
+                    <div class="w-11 h-11 rounded-full border border-gold bg-white flex items-center justify-center gold text-lg mb-3 group-hover:bg-gold group-hover:text-white transition-all">
+                        𓂀
+                    </div>
+                    <span class="text-xs font-medium">Late Period</span>
+                    <span class="text-[10px] text-gray-400">c. 664 – 30 BCE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 中间主地图区域（无外部图片，纯CSS绘制） -->
+    <div class="col-span-6 relative fade-in" style="animation-delay:0.2s">
+        <div class="bg-white rounded-xl soft-shadow overflow-hidden relative h-[860px] map-terrain">
+            <!-- 顶部淡蓝色地中海区域 -->
+            <div class="absolute top-0 left-0 w-full h-[180px] bg-gradient-to-b from-[#b4d4e3] to-transparent opacity-60"></div>
+            <!-- 矢量尼罗河流动河道 -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 700 860">
+                <path d="M480,100 C460,220 520,360 490,480 C470,600 510,680 495,780" fill="none" stroke="#73a8c2" stroke-width="16" class="nile-river" stroke-linecap="round"/>
+                <!-- 金字塔简易矢量 -->
+                <polygon points="420,260 450,310 390,310" fill="#c8b598"/>
+                <polygon points="455,240 495,305 415,305" fill="#d0bc9f"/>
+                <polygon points="498,255 538,312 458,312" fill="#c8b598"/>
+                <polygon points="440,315 465,345 415,345" fill="#c0ad92"/>
+            </svg>
+            <!-- 顶部时间筛选栏 -->
+            <div class="absolute top-5 right-5 bg-white/94 backdrop-blur-sm px-4 py-2 rounded-full flex gap-3 items-center text-sm">
+                <span>3100 BCE – 30 BCE</span>
+                <i class="fa fa-calendar-o gold"></i>
+                <i class="fa fa-bars text-gray-400 ml-2"></i>
+            </div>
+
+            <!-- 地图地标悬浮卡片（带脉冲光点） -->
+            <!-- Alexandria -->
+            <div class="absolute top-[10%] left-[56%] hover-lift pulse-light bg-white rounded-lg px-4 py-2 soft-shadow max-w-[155px]">
+                <div class="flex gap-2 items-center">
+                    <i class="fa fa-fort-awesome gold"></i>
+                    <span class="font-semibold text-sm">Alexandria</span>
+                </div>
+                <p class="text-[10px] text-gray-500">Founded 331 BCE</p>
+            </div>
+            <!-- Giza Pyramids -->
+            <div class="absolute top-[26%] left-[52%] hover-lift pulse-light bg-white rounded-lg px-4 py-2 soft-shadow max-w-[155px]">
+                <div class="flex gap-2 items-center">
+                    <i class="fa fa-pyramid gold"></i>
+                    <span class="font-semibold text-sm">Giza Pyramids</span>
+                </div>
+                <p class="text-[10px] text-gray-500">c. 2560 BCE</p>
+            </div>
+            <!-- Luxor Temple -->
+            <div class="absolute top-[40%] left-[64%] hover-lift pulse-light bg-white rounded-lg px-4 py-2 soft-shadow max-w-[155px]">
+                <div class="flex gap-2 items-center">
+                    <i class="fa fa-building gold"></i>
+                    <span class="font-semibold text-sm">Luxor Temple</span>
+                </div>
+                <p class="text-[10px] text-gray-500">c. 1400 BCE</p>
+            </div>
+            <!-- Abu Simbel -->
+            <div class="absolute top-[60%] left-[56%] hover-lift pulse-light bg-white rounded-lg px-4 py-2 soft-shadow max-w-[155px]">
+                <div class="flex gap-2 items-center">
+                    <i class="fa fa-building-o gold"></i>
+                    <span class="font-semibold text-sm">Abu Simbel</span>
+                </div>
+                <p class="text-[10px] text-gray-500">c. 1264 BCE</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧栏：圣符面板 + 尼罗河数据图表 -->
+    <div class="col-span-3 flex flex-col gap-5 fade-up" style="animation-delay:0.3s">
+        <!-- ICONIC SYMBOLS 符号模块 -->
+        <div class="bg-white rounded-xl p-6 soft-shadow">
+            <h3 class="text-sm font-semibold mb-6 tracking-wide">ICONIC SYMBOLS</h3>
+            <div class="flex flex-col gap-7">
+                <!-- Ankh -->
+                <div class="flex items-center gap-4 cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center gold text-2xl symbol-scale">☥</div>
+                    <div>
+                        <div class="text-sm font-medium">Ankh</div>
+                        <div class="text-[10px] text-gray-400">Life</div>
+                    </div>
+                </div>
+                <!-- Eye of Horus -->
+                <div class="flex items-center gap-4 cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center gold text-2xl symbol-scale">𓂀</div>
+                    <div>
+                        <div class="text-sm font-medium">Eye of Horus</div>
+                        <div class="text-[10px] text-gray-400">Protection</div>
+                    </div>
+                </div>
+                <!-- Pyramid -->
+                <div class="flex items-center gap-4 cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center gold text-2xl symbol-scale">△</div>
+                    <div>
+                        <div class="text-sm font-medium">Pyramid</div>
+                        <div class="text-[10px] text-gray-400">Power</div>
+                    </div>
+                </div>
+                <!-- Ra -->
+                <div class="flex items-center gap-4 cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-cream flex items-center justify-center gold text-2xl symbol-scale">☀</div>
+                    <div>
+                        <div class="text-sm font-medium">Ra</div>
+                        <div class="text-[10px] text-gray-400">Sun God</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NILE – SOURCE OF LIFE 环形图表 -->
+        <div class="bg-white rounded-xl p-6 soft-shadow">
+            <h3 class="text-sm font-semibold mb-4 tracking-wide">NILE – SOURCE OF LIFE</h3>
+            <p class="text-[10px] text-gray-500 mb-5 leading-relaxed">Agriculture supported by the Nile enabled a thriving civilization.</p>
+            <div class="w-full h-[140px] relative">
+                <canvas id="nileChart"></canvas>
+            </div>
+            <div class="text-center mt-2">
+                <span class="text-xl font-bold text-dark-blue">90%</span>
+                <p class="text-[10px] text-gray-400">Fertile Land</p>
+            </div>
+            <!-- 底部波浪装饰 -->
+            <div class="w-full h-[20px] mt-3 opacity-40">
+                <svg viewBox="0 0 200 20" fill="#b89657">
+                    <path d="M0,10 Q50,0 100,10 T200,10"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+// 尼罗河环形图表加载动画
+const chartCtx = document.getElementById('nileChart').getContext('2d');
+new Chart(chartCtx, {
+    type: 'doughnut',
+    data: {
+        datasets: [{
+            data: [90, 10],
+            backgroundColor: ['#b89657', '#eeebe2'],
+            borderWidth: 0,
+            cutout: '72%'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        animation: { animateScale: true, animateRotate: true, duration: 1300 }
+    }
+})
+
+// 时间轴点击高亮交互
+const timeNodes = document.querySelectorAll('.time-node');
+timeNodes.forEach(node => {
+    node.addEventListener('click', () => {
+        timeNodes.forEach(item => item.querySelector('div').classList.remove('bg-gold','text-white'));
+        node.querySelector('div').classList.add('bg-gold','text-white');
+    })
+})
+
+// 页面载入数字浮现动画
+window.onload = () => {
+    const numberDom = document.querySelectorAll('.num-animate');
+    numberDom.forEach(num => {
+        num.style.animation = 'numberRoll 1s ease forwards';
+    })
+}
+</script>
+</body>
+</html>
